@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", function() {
         const selectElement = document.getElementById(targetSelectId);
         if (!selectElement) return; 
         try {
-            const response = await fetch('http://localhost:3000/api/kategori_alat');
+            const response = await fetch('https://backend-p-alat.vercel.app/api/kategori_alat');
             const dataKategori = await response.json();
             selectElement.innerHTML = '<option value="">-- Pilih Kategori --</option>';
             dataKategori.forEach(kategori => {
@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     async function loadAlat() {
         try {
-            const response = await fetch('http://localhost:3000/api/alat');
+            const response = await fetch('https://backend-p-alat.vercel.app/api/alat');
             const result = await response.json();
             const alatList = document.getElementById('alat-list');
             if (!alatList) return; 
@@ -102,7 +102,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     window.bukaEditAlat = async function(id) {
         try {
-            const response = await fetch(`http://localhost:3000/api/alat/${id}`);
+            const response = await fetch(`https://backend-p-alat.vercel.app/api/alat/${id}`);
             if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
             const data = await response.json();
 
@@ -136,7 +136,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 const btnSubmit = document.getElementById('btnSubmitForm');
                 btnSubmit.innerHTML = "Menyimpan...";
                 btnSubmit.disabled = true;
-                const response = await fetch('http://localhost:3000/api/alat', {
+                const response = await fetch('https://backend-p-alat.vercel.app/api/alat', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(dataBaru)
@@ -173,7 +173,7 @@ document.addEventListener("DOMContentLoaded", function() {
             };
 
             try {
-                const response = await fetch(`http://localhost:3000/api/alat/${id}`, {
+                const response = await fetch(`https://backend-p-alat.vercel.app/api/alat/${id}`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(dataUpdate)
@@ -195,7 +195,7 @@ document.addEventListener("DOMContentLoaded", function() {
     window.hapusAlat = async function(id) {
         if (confirm('Apakah Anda yakin ingin menghapus alat ini?')) {
             try {
-                const response = await fetch(`http://localhost:3000/api/alat/${id}`, { method: 'DELETE' });
+                const response = await fetch(`https://backend-p-alat.vercel.app/api/alat/${id}`, { method: 'DELETE' });
                 if (response.ok) {
                     alert('Alat berhasil dihapus!');
                     loadAlat();
@@ -211,7 +211,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     async function loadKategori() {
         try {
-            const response = await fetch('http://localhost:3000/api/kategori_alat'); 
+            const response = await fetch('https://backend-p-alat.vercel.app/api/kategori_alat'); 
             const result = await response.json(); 
             const kategoriList = document.getElementById('kategori-list'); 
             if (!kategoriList) return; 
@@ -243,7 +243,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     async function loadPeminjaman() {
         try {
-            const response = await fetch('http://localhost:3000/api/peminjaman'); 
+            const response = await fetch('https://backend-p-alat.vercel.app/api/peminjaman'); 
             const result = await response.json(); 
             const peminjamanList = document.getElementById('peminjaman-list'); 
             if (!peminjamanList) return; 
@@ -291,7 +291,7 @@ document.addEventListener("DOMContentLoaded", function() {
         const selectElement = document.getElementById(targetSelectId);
         if (!selectElement) return;
         try {
-            const response = await fetch('http://localhost:3000/api/alat');
+            const response = await fetch('https://backend-p-alat.vercel.app/api/alat');
             const dataAlat = await response.json();
             selectElement.innerHTML = '<option value="">-- Pilih Alat --</option>';
             dataAlat.forEach(alat => {
@@ -337,7 +337,7 @@ document.addEventListener("DOMContentLoaded", function() {
             };
 
             try {
-                const response = await fetch('http://localhost:3000/api/peminjaman', {
+                const response = await fetch('https://backend-p-alat.vercel.app/api/peminjaman', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(dataBaru)
@@ -358,7 +358,7 @@ document.addEventListener("DOMContentLoaded", function() {
     window.kembalikanPeminjaman = async function(id) {
     if(confirm('Apakah Anda ingin mengembalikan alat ini?')) {
         try {
-            const getResponse = await fetch(`http://localhost:3000/api/peminjaman/${id}`);
+            const getResponse = await fetch(`https://backend-p-alat.vercel.app/api/peminjaman/${id}`);
             const data = await getResponse.json();
             
             const tglPinjam = new Date(data.tanggal_pinjam);
@@ -377,7 +377,7 @@ document.addEventListener("DOMContentLoaded", function() {
             }
             data.tanggal_kembali = new Date().toISOString().split('T')[0];
 
-            const response = await fetch(`http://localhost:3000/api/peminjaman/${id}`, {
+            const response = await fetch(`https://backend-p-alat.vercel.app/api/peminjaman/${id}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data)
@@ -404,7 +404,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     window.bukaEditPeminjaman = async function(id) {
         try {
-            const response = await fetch(`http://localhost:3000/api/peminjaman/${id}`);
+            const response = await fetch(`https://backend-p-alat.vercel.app/api/peminjaman/${id}`);
             if (!response.ok) throw new Error('Gagal mengambil data');
             const data = await response.json();
 
@@ -439,7 +439,7 @@ document.addEventListener("DOMContentLoaded", function() {
             };
 
             try {
-                const response = await fetch(`http://localhost:3000/api/peminjaman/${id}`, {
+                const response = await fetch(`https://backend-p-alat.vercel.app/api/peminjaman/${id}`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(dataUpdate)
@@ -467,9 +467,9 @@ document.addEventListener("DOMContentLoaded", function() {
 
         try {
             const [resAlat, resKategori, resPeminjaman] = await Promise.all([
-                fetch('http://localhost:3000/api/alat'),
-                fetch('http://localhost:3000/api/kategori_alat'),
-                fetch('http://localhost:3000/api/peminjaman')
+                fetch('https://backend-p-alat.vercel.app/api/alat'),
+                fetch('https://backend-p-alat.vercel.app/api/kategori_alat'),
+                fetch('https://backend-p-alat.vercel.app/api/peminjaman')
             ]);
 
             const dataAlat = await resAlat.json();
